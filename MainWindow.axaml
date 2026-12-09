@@ -1,0 +1,64 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        mc:Ignorable="d" d:DesignWidth="680" d:DesignHeight="760"
+        x:Class="Minutnik.MainWindow"
+        Title="Minutnik"
+        Width="680"
+        Height="760"
+        MinWidth="520"
+        MinHeight="680"
+        Background="#F3F7F5">
+    <Grid RowDefinitions="Auto,*,Auto" Margin="36">
+        <StackPanel Spacing="6">
+            <TextBlock Text="MINUTNIK" FontSize="13" FontWeight="Bold" Foreground="#16745C" />
+            <TextBlock Text="Pracuj w swoim rytmie" FontSize="30" FontWeight="SemiBold" Foreground="#17352B" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" VerticalAlignment="Center" Spacing="24">
+            <Border Background="#E4F1EB" Padding="24" CornerRadius="8">
+                <StackPanel HorizontalAlignment="Center" Spacing="10">
+                    <TextBlock Name="SessionLabel" Text="PRACA" FontSize="14" FontWeight="Bold" Foreground="#16745C" HorizontalAlignment="Center" />
+                    <TextBlock Name="TimeLabel" Text="25:00" FontSize="88" FontWeight="SemiBold" Foreground="#17352B" HorizontalAlignment="Center" />
+                    <TextBlock FontSize="15" Foreground="#527064" HorizontalAlignment="Center">
+                        <Run Text="Ukończone cykle: " />
+                        <Run Name="CycleCountLabel" Text="0" FontWeight="Bold" Foreground="#17352B" />
+                    </TextBlock>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Spacing="12">
+                <Button Name="StartPauseButton" Content="Rozpocznij" Click="OnStartPauseClick" MinWidth="156" Padding="20,12" Background="#16745C" Foreground="White" />
+                <Button Content="Resetuj" Click="OnResetClick" MinWidth="112" Padding="18,12" />
+            </StackPanel>
+
+            <StackPanel Spacing="10">
+                <TextBlock Text="Długość sesji" FontSize="17" FontWeight="SemiBold" Foreground="#17352B" />
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="14">
+                    <Border Background="White" Padding="16" CornerRadius="6">
+                        <StackPanel Spacing="7">
+                            <TextBlock Text="Praca (minuty)" FontSize="13" Foreground="#527064" />
+                            <TextBox Name="WorkDurationInput" Text="25" FontSize="18" LostFocus="OnDurationLostFocus" KeyDown="OnDurationKeyDown" />
+                        </StackPanel>
+                    </Border>
+                    <Border Grid.Column="1" Background="White" Padding="16" CornerRadius="6">
+                        <StackPanel Spacing="7">
+                            <TextBlock Text="Przerwa (minuty)" FontSize="13" Foreground="#527064" />
+                            <TextBox Name="BreakDurationInput" Text="5" FontSize="18" LostFocus="OnDurationLostFocus" KeyDown="OnDurationKeyDown" />
+                        </StackPanel>
+                    </Border>
+                </Grid>
+                <TextBlock Name="InputFeedback" FontSize="12" Foreground="#A33D32" TextWrapping="Wrap" />
+            </StackPanel>
+
+            <StackPanel Spacing="8">
+                <TextBlock Text="Historia cykli" FontSize="17" FontWeight="SemiBold" Foreground="#17352B" />
+                <TextBlock Name="EmptyHistoryLabel" Text="Ukończ sesję pracy, aby dodać pierwszy wpis." FontSize="13" Foreground="#527064" />
+                <ListBox Name="HistoryList" MaxHeight="120" />
+            </StackPanel>
+        </StackPanel>
+
+        <TextBlock Grid.Row="2" Text="Jedna chwila skupienia naraz." FontSize="12" Foreground="#71877D" HorizontalAlignment="Center" />
+    </Grid>
+</Window>
